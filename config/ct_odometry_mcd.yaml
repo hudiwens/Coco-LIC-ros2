@@ -1,0 +1,36 @@
+odometry_mode: 1  # LIO = 0, LICO = 1
+
+lidar_yaml: /mcd/lidar.yaml
+imu_yaml: /mcd/imu.yaml
+camera_yaml: /mcd/camera.yaml
+
+bag_path: /project/data/mcd/tuhh_day_02/tuhh_day_02.bag
+bag_start: 51.27942132949829
+bag_durr: 200.
+
+### SplineParams ###
+t_add: 0.1
+distance0: 0.03
+non_uniform: true
+division_coarse: 1
+
+### OptimizationParams ###
+t_begin_add_cam: 5.0
+lidar_iter: 2
+use_lidar_scale: true
+lidar_weight: 500.0
+image_weight: 4.0
+
+# Official VN-200 published figures converted to SI. The two bias figures are
+# priors in Coco-LIC's random_walk slots; they are not bag-specific Allan fits.
+gyroscope_noise_density: 6.108652381980153e-05
+gyroscope_random_walk: 2.42406840554768e-05
+accelerometer_noise_density: 1.372931e-03
+accelerometer_random_walk: 3.92266e-04
+
+### EvaluationParams ###
+is_evo_viral: false
+
+### Gaussian-LIC2 ###
+if_3dgs: true
+lidar_skip: 10

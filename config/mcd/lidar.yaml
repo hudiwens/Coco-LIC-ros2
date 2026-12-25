@@ -1,0 +1,39 @@
+lidar0:
+    topic: /os_cloud_node/points
+    is_livox: false
+    Extrinsics:  # OS1-64 sensor to VN200/body, official HHS calibration
+        Trans: [-0.04894521120494695, -0.03126929060348084, -0.01755515794222565]
+        Rot: [ 0.9999135040741837, -0.011166365511073898, -0.006949579221822984,
+              -0.011356389542502144, -0.9995453006865824, -0.02793249526856565,
+              -0.006634514801117132, 0.02800900135032654, -0.999585653686922]
+num_lidars: 1
+lidar_timestamp_end: true
+
+### FeatureExtraction ###
+VLP16:  # Coco-LIC uses this block name for rotating LiDARs, including Ouster
+    N_SCAN: 64
+    Horizon_SCAN: 1024
+    edge_threshold: 1.0
+    surf_threshold: 0.1
+    odometry_surface_leaf_size: 0.4
+    min_distance: 1.0
+    max_distance: 200.0
+
+### Odometry ###
+use_corner_feature: false
+current_scan_param:
+    corner_leaf_size: 0.2
+    surface_leaf_size: 0.4
+    edge_min_valid_num: 10
+    surf_min_valid_num: 100
+    correspondence_downsample: 2
+keyframe_strategy:
+    angle_degree: 10
+    dist_meter: 1.0
+    time_second: 10
+map_param:
+    keyframe_search_radius: 50.0
+    keyframe_search_time: 10.0
+    keyframe_density: 2
+    cloud_reserved_time: -1
+

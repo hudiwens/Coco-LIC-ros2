@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff pytest rosbags==0.11.11
+      - run: ruff check .
+      - run: pytest
+
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - run: docker build -t coco-lic-ros2 --build-arg BUILD_JOBS=1 .  # 4 jobs need more memory than the runner has
+      - run: docker run --rm coco-lic-ros2 ros2 launch coco_lic odometry.launch.py --show-args

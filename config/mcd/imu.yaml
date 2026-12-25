@@ -1,0 +1,13 @@
+imu_topic: /vn200/imu
+
+imu_excite_threshold: 0.5
+gravity_mag: 9.82
+if_normalized: false
+if_use_init_bg: false
+
+IMUExtrinsics:  # VN200 is the HHS body frame
+    Trans: [0, 0, 0]
+    Rot: [1, 0, 0,
+          0, 1, 0,
+          0, 0, 1]
+

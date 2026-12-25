@@ -1,0 +1,3 @@
+[submodule "Coco-LIC"]
+	path = Coco-LIC
+	url = https://github.com/APRIL-ZJU/Coco-LIC.git

@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>coco_lic</name>
+  <version>1.0.0</version>
+  <description>
+    The LiDAR-inertial-camera odometry Coco-LIC, built for ROS 2 from its unchanged ROS 1 sources.
+  </description>
+
+  <maintainer email="104141829+hudiwens@users.noreply.github.com">hudiwens</maintainer>
+  <license>GPL-3.0-or-later</license>
+  <author>Xiaolei Lang (Coco-LIC)</author>
+  <author>hudiwens (ROS 2)</author>
+  <url type="repository">https://github.com/hudiwens/Coco-LIC-ros2</url>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>rclcpp</depend>
+  <depend>rosbag2_cpp</depend>
+  <depend>rosbag2_storage</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>tf2_msgs</depend>
+  <depend>yaml-cpp</depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

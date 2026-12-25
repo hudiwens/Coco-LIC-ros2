@@ -1,0 +1,13 @@
+# settings of the development tools; the repository is not a Python package
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905", "UP031"]  # zip() without strict, % formatting
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
